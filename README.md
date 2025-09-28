@@ -2,7 +2,7 @@
 
 A **cost-free** multi-agent system using open-source tools for comprehensive smart contract security analysis. The system includes 5 specialized agents that collaborate via A2A protocol and run in parallel or continuous loops to detect vulnerabilities, suggest fixes, and monitor deployed contracts.
 
-## 🆓 **Zero-Cost Open-Source Security Analysis**
+## **Zero-Cost Open-Source Security Analysis**
 - **No API keys required** - uses free, local security tools
 - **Real vulnerability detection** with Slither + Mythril + Echidna
 - **Local rule-based AI** for intelligent remediation suggestions
@@ -44,7 +44,7 @@ Workflow:
 5. All agents communicate via A2A protocol bus
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Step 1: Install Prerequisites
 
@@ -122,7 +122,7 @@ echo "USE_LOCAL_NODE=true" >> .env
 npm start
 ```
 
-### 🚨 If Node.js Installation Fails
+### If Node.js Installation Fails
 
 **Alternative Option 1: Use Online Node.js Environment**
 1. Go to https://replit.com/ or https://codesandbox.io/
@@ -156,7 +156,7 @@ echo "The system would show colorful logs of agent communication..."
 | **RemediationAgent** | Rule-based vulnerability fixes | • Local LLM reasoning<br>• Pattern-based suggestions<br>• Priority-based recommendations |
 | **PredictiveAgent** | Economic attack vector analysis | • Flash loan detection<br>• MEV opportunity analysis<br>• Gas griefing identification |
 
-## 📊 Example Output Logs
+## Example Output Logs
 
 ### System Startup
 ```
@@ -187,14 +187,14 @@ echo "The system would show colorful logs of agent communication..."
 [2025-01-15 14:30:05] INFO DevOpsAgent: Message sent to AuditAgent
 [2025-01-15 14:30:06] INFO AuditAgent: Starting open-source security analysis...
 [2025-01-15 14:30:08] SUCCESS AuditAgent: Security audit completed
-[2025-01-15 14:30:08] WARN DevOpsAgent: 🚫 Deployment BLOCKED - Critical vulnerabilities detected
+[2025-01-15 14:30:08] WARN DevOpsAgent: Deployment BLOCKED - Critical vulnerabilities detected
 [2025-01-15 14:30:08] INFO RemediationAgent: Generating AI remediation suggestions
 [2025-01-15 14:30:10] SUCCESS RemediationAgent: Generated 4 fix suggestions
 ```
 
 ### Parallel Security Analysis
 ```
-[2025-01-15 14:30:15] INFO System: 🔄 Starting parallel security analysis
+[2025-01-15 14:30:15] INFO System: Starting parallel security analysis
 ┌─ Parallel Results:
 ├─ AuditAgent: 4 vulnerabilities found (critical)
 └─ PredictiveAgent: 3 economic risks found (high)
@@ -210,11 +210,11 @@ echo "The system would show colorful logs of agent communication..."
 [2025-01-15 14:30:25] INFO MonitorAgent: Re-scanning deployed contracts...
 [2025-01-15 14:30:25] INFO MonitorAgent: Scanning contract 0x1234...SafeERC20Token
 [2025-01-15 14:30:25] INFO MonitorAgent: Scanning contract 0x9876...VulnerableToken
-[2025-01-15 14:30:27] WARN MonitorAgent: 🚨 New critical vulnerabilities detected
+[2025-01-15 14:30:27] WARN MonitorAgent: New critical vulnerabilities detected
 [2025-01-15 14:30:27] SUCCESS MonitorAgent: Daily scan completed - 2 contracts processed
 ```
 
-## 🔧 Configuration
+## Configuration
 
 ### Environment Variables (.env)
 ```bash
@@ -254,28 +254,28 @@ ECHIDNA_TIMEOUT=45000
 }
 ```
 
-## 📈 System Capabilities
+## System Capabilities
 
-### 🔍 Security Analysis (Open-Source)
+### Security Analysis (Open-Source)
 - **Static Analysis**: Slither for comprehensive code analysis
 - **Symbolic Execution**: Mythril for deep vulnerability detection
 - **Fuzz Testing**: Echidna for property-based testing (optional)
 - **Economic Risk Analysis**: Local pattern-based flash loan, MEV, gas griefing detection
 
-### 🔄 Automation
+### Automation
 - **CI/CD Integration**: Automated security gates
 - **Continuous Monitoring**: Daily contract rescanning via free RPC
 - **Parallel Processing**: Simultaneous analysis workflows
 - **Alert System**: Real-time security notifications
 
-### 🤖 Local Intelligence Features
+### Local Intelligence Features
 - **Rule-Based Fixes**: Local LLM with vulnerability pattern database
 - **Risk Prediction**: Local economic attack vector analysis
 - **Pattern Learning**: Historical vulnerability analysis
 - **Prioritization**: Severity-based fix ordering
 - **Zero API Costs**: Complete offline operation capability
 
-## 📋 Demo Workflows
+## Demo Workflows
 
 The system automatically runs 4 comprehensive demos:
 
@@ -303,7 +303,7 @@ The system automatically runs 4 comprehensive demos:
 - Provides implementation time estimates
 - Suggests OpenZeppelin security patterns
 
-## 🏃‍♂️ Running Individual Components
+## Running Individual Components
 
 ### Test Individual Agents
 ```bash
@@ -333,7 +333,7 @@ cat src/contracts/SafeContract.json
 cat src/contracts/VulnerableContract.json
 ```
 
-## 🛠️ Development
+## Development
 
 ### Project Structure
 ```
@@ -374,7 +374,7 @@ smart-contract-agents/
 4. Configure timeout and error handling
 5. Add installation instructions to README
 
-## 🔍 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -405,7 +405,7 @@ LOG_LEVEL=debug
 DEBUG_MODE=true npm start
 ```
 
-## 📚 API Reference
+## API Reference
 
 ### AuditAgent
 ```javascript
@@ -444,7 +444,7 @@ const remediation = await remediationAgent.run({
 });
 ```
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create feature branch: `git checkout -b feature-name`
@@ -452,11 +452,11 @@ const remediation = await remediationAgent.run({
 4. Update documentation and README
 5. Submit pull request with detailed description
 
-## 📄 License
+## License
 
 MIT License - see LICENSE file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Slither**: Trail of Bits static analysis framework
 - **Mythril**: ConsenSys symbolic execution engine
@@ -466,9 +466,9 @@ MIT License - see LICENSE file for details.
 
 ---
 
-**🔒 Build secure smart contracts with confidence using the Smart Contract Security Agent System!**
+** Build secure smart contracts with confidence using the Smart Contract Security Agent System!**
 
-## 🚨 IMMEDIATE HELP: How to Run This Project
+## IMMEDIATE HELP: How to Run This Project
 
 ### You're getting "npm: command not found" because Node.js isn't installed.
 
