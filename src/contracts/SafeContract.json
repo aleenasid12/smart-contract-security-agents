@@ -1,0 +1,46 @@
+{
+  "name": "SafeERC20Token",
+  "description": "A well-secured ERC20 token implementation using OpenZeppelin",
+  "sourceCode": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.19;\n\nimport \"@openzeppelin/contracts/token/ERC20/ERC20.sol\";\nimport \"@openzeppelin/contracts/access/Ownable.sol\";\nimport \"@openzeppelin/contracts/security/Pausable.sol\";\nimport \"@openzeppelin/contracts/security/ReentrancyGuard.sol\";\n\ncontract SafeERC20Token is ERC20, Ownable, Pausable, ReentrancyGuard {\n    uint256 public constant MAX_SUPPLY = 1000000 * 10**18;\n    \n    constructor() ERC20(\"SafeToken\", \"SAFE\") {\n        _mint(msg.sender, 100000 * 10**18);\n    }\n    \n    function mint(address to, uint256 amount) public onlyOwner {\n        require(totalSupply() + amount <= MAX_SUPPLY, \"Exceeds max supply\");\n        _mint(to, amount);\n    }\n    \n    function burn(uint256 amount) public {\n        _burn(msg.sender, amount);\n    }\n    \n    function pause() public onlyOwner {\n        _pause();\n    }\n    \n    function unpause() public onlyOwner {\n        _unpause();\n    }\n    \n    function _beforeTokenTransfer(\n        address from,\n        address to,\n        uint256 amount\n    ) internal override whenNotPaused {\n        super._beforeTokenTransfer(from, to, amount);\n    }\n}",
+  "bytecode": "0x608060405234801561001057600080fd5b50...",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "mint",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "securityFeatures": [
+    "OpenZeppelin SafeMath (built into Solidity 0.8+)",
+    "ReentrancyGuard protection",
+    "Access control with Ownable",
+    "Pausable functionality",
+    "Supply cap protection",
+    "No external calls to untrusted contracts"
+  ],
+  "deploymentInfo": {
+    "network": "mainnet",
+    "address": "0x1234567890123456789012345678901234567890",
+    "deployer": "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd",
+    "blockNumber": 18500000,
+    "gasUsed": 1250000
+  }
+}

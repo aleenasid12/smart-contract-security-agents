@@ -1,0 +1,121 @@
+{
+  "name": "VulnerableToken",
+  "description": "A deliberately vulnerable token contract for testing security agents",
+  "sourceCode": "// SPDX-License-Identifier: MIT\npragma solidity ^0.6.0;\n\ncontract VulnerableToken {\n    mapping(address => uint256) public balances;\n    mapping(address => mapping(address => uint256)) public allowances;\n    \n    uint256 public totalSupply;\n    address public owner;\n    string public name = \"VulnToken\";\n    string public symbol = \"VULN\";\n    uint8 public decimals = 18;\n    \n    modifier onlyOwner() {\n        require(msg.sender == owner);\n        _;\n    }\n    \n    constructor(uint256 _initialSupply) public {\n        totalSupply = _initialSupply * 10**decimals;\n        balances[msg.sender] = totalSupply;\n        owner = msg.sender;\n    }\n    \n    // VULNERABILITY: Integer overflow/underflow (pre-0.8.0 Solidity)\n    function transfer(address _to, uint256 _value) public returns (bool) {\n        require(balances[msg.sender] >= _value);\n        balances[msg.sender] -= _value;\n        balances[_to] += _value;\n        return true;\n    }\n    \n    // VULNERABILITY: Reentrancy attack potential\n    function withdraw() public {\n        uint256 amount = balances[msg.sender];\n        (bool success, ) = msg.sender.call{value: amount}(\"\");\n        require(success, \"Transfer failed\");\n        balances[msg.sender] = 0;\n    }\n    \n    // VULNERABILITY: Unchecked external call\n    function externalCall(address target, bytes calldata data) external onlyOwner {\n        target.call(data);\n    }\n    \n    // VULNERABILITY: Timestamp dependence\n    function timeLimitedMint() public {\n        require(block.timestamp % 2 == 0, \"Can only mint on even timestamps\");\n        balances[msg.sender] += 1000 * 10**decimals;\n        totalSupply += 1000 * 10**decimals;\n    }\n    \n    // VULNERABILITY: Tx.origin for authorization\n    function emergencyTransfer(address _to, uint256 _amount) public {\n        require(tx.origin == owner, \"Not authorized\");\n        balances[owner] -= _amount;\n        balances[_to] += _amount;\n    }\n    \n    // VULNERABILITY: No access control\n    function setOwner(address _newOwner) public {\n        owner = _newOwner;\n    }\n    \n    // VULNERABILITY: Gas limit DoS\n    function massTransfer(address[] memory recipients, uint256[] memory amounts) public {\n        for (uint i = 0; i < recipients.length; i++) {\n            transfer(recipients[i], amounts[i]);\n        }\n    }\n    \n    receive() external payable {\n        balances[msg.sender] += msg.value;\n    }\n}",
+  "bytecode": "0x608060405234801561001057600080fd5b50...",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_initialSupply",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_to",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_value",
+          "type": "uint256"
+        }
+      ],
+      "name": "transfer",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "knownVulnerabilities": [
+    {
+      "type": "Integer Overflow/Underflow",
+      "severity": "HIGH",
+      "location": "transfer function",
+      "description": "Using Solidity 0.6.0 without SafeMath library",
+      "recommendation": "Upgrade to Solidity 0.8+ or use OpenZeppelin SafeMath"
+    },
+    {
+      "type": "Reentrancy",
+      "severity": "CRITICAL",
+      "location": "withdraw function",
+      "description": "External call before state change",
+      "recommendation": "Use ReentrancyGuard or checks-effects-interactions pattern"
+    },
+    {
+      "type": "Unchecked External Call",
+      "severity": "HIGH",
+      "location": "externalCall function",
+      "description": "No validation of external call success",
+      "recommendation": "Check return value of external calls"
+    },
+    {
+      "type": "Timestamp Dependence",
+      "severity": "MEDIUM",
+      "location": "timeLimitedMint function",
+      "description": "Logic depends on block.timestamp which can be manipulated",
+      "recommendation": "Avoid timestamp-dependent logic"
+    },
+    {
+      "type": "Tx.Origin Authentication",
+      "severity": "HIGH",
+      "location": "emergencyTransfer function",
+      "description": "Using tx.origin instead of msg.sender for authentication",
+      "recommendation": "Use msg.sender for authentication"
+    },
+    {
+      "type": "Missing Access Control",
+      "severity": "CRITICAL",
+      "location": "setOwner function",
+      "description": "No access control on critical function",
+      "recommendation": "Add onlyOwner modifier"
+    },
+    {
+      "type": "Gas Limit DoS",
+      "severity": "MEDIUM",
+      "location": "massTransfer function",
+      "description": "Unbounded loop can cause gas limit issues",
+      "recommendation": "Limit array size or use pagination"
+    }
+  ],
+  "economicVulnerabilities": [
+    {
+      "type": "Flash Loan Attack",
+      "severity": "HIGH",
+      "description": "Reentrancy vulnerability can be exploited with flash loans",
+      "attackVector": "Borrow large amount, trigger reentrancy, drain contract"
+    },
+    {
+      "type": "MEV Exploitation",
+      "severity": "MEDIUM",
+      "description": "Timestamp dependence can be exploited by miners",
+      "attackVector": "Miners can manipulate timestamps within bounds"
+    },
+    {
+      "type": "Gas Griefing",
+      "severity": "LOW",
+      "description": "Mass transfer function vulnerable to gas griefing",
+      "attackVector": "Attacker can make transactions fail by consuming gas"
+    }
+  ],
+  "deploymentInfo": {
+    "network": "testnet",
+    "address": "0x9876543210987654321098765432109876543210",
+    "deployer": "0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+    "blockNumber": 18400000,
+    "gasUsed": 985000
+  }
+}

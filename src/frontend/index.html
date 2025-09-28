@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Contract Auditor | Security Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="nav-icon">🔒</span>
+        <h1>Smart Contract Auditor</h1>
+      </div>
+      <div class="nav-status">
+        <span id="systemStatus" class="status-indicator">●</span>
+        <span id="statusText">Connecting...</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Scan Contract Section -->
+    <section class="scan-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>🔍 Contract Security Scanner</h2>
+          <p>Analyze smart contracts for vulnerabilities using multi-agent security analysis</p>
+        </div>
+        <div class="card-body">
+          <form id="scanForm" class="scan-form">
+            <div class="form-group">
+              <label for="contractName">Contract Name:</label>
+              <input type="text" id="contractName" placeholder="e.g., TokenContract.sol" required>
+            </div>
+            <div class="form-group">
+              <label for="contractCode">Solidity Code:</label>
+              <textarea id="contractCode" placeholder="Paste your Solidity contract code here..." required></textarea>
+            </div>
+            <button type="submit" id="scanButton" class="btn btn-primary">
+              <span class="btn-icon">🚀</span>
+              Scan Now
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+      <h2>📊 Security Dashboard</h2>
+
+      <!-- Metrics Cards -->
+      <div class="metrics-grid">
+        <div class="metric-card critical">
+          <div class="metric-icon">🚨</div>
+          <div class="metric-content">
+            <h3 id="criticalCount">0</h3>
+            <p>Critical</p>
+          </div>
+        </div>
+        <div class="metric-card high">
+          <div class="metric-icon">⚠️</div>
+          <div class="metric-content">
+            <h3 id="highCount">0</h3>
+            <p>High</p>
+          </div>
+        </div>
+        <div class="metric-card medium">
+          <div class="metric-icon">🟡</div>
+          <div class="metric-content">
+            <h3 id="mediumCount">0</h3>
+            <p>Medium</p>
+          </div>
+        </div>
+        <div class="metric-card low">
+          <div class="metric-icon">🟢</div>
+          <div class="metric-content">
+            <h3 id="lowCount">0</h3>
+            <p>Low</p>
+          </div>
+        </div>
+        <div class="metric-card total">
+          <div class="metric-icon">📈</div>
+          <div class="metric-content">
+            <h3 id="totalScans">0</h3>
+            <p>Total Scans</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart Section -->
+      <div class="chart-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>📊 Vulnerability Distribution</h3>
+            <div class="chart-controls">
+              <button id="refreshChart" class="btn btn-secondary">🔄 Refresh</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <canvas id="vulnerabilityChart" width="400" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vulnerabilities Table -->
+      <div class="table-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>🔍 Detected Vulnerabilities</h3>
+            <div class="table-controls">
+              <button id="exportCsv" class="btn btn-success">📥 Export CSV</button>
+              <select id="severityFilter" class="filter-select">
+                <option value="">All Severities</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-container">
+              <table id="vulnerabilityTable" class="vulnerability-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Contract</th>
+                    <th>Type</th>
+                    <th>Severity</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="vulnerabilityTableBody">
+                  <!-- Dynamic content will be inserted here -->
+                </tbody>
+              </table>
+            </div>
+            <div id="noVulnerabilities" class="empty-state" style="display: none;">
+              <div class="empty-icon">✅</div>
+              <h3>No Vulnerabilities Found</h3>
+              <p>Great! No security issues detected in the scanned contracts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Corrected Contract Section -->
+    <section class="corrected-contract-section">
+      <div class="card">
+        <div class="card-header">
+          <h3>🔒 Complete Corrected Contract</h3>
+          <div class="corrected-controls">
+            <button id="generateCorrectedContract" class="btn btn-primary">
+              🚀 Generate Secure Contract
+            </button>
+            <button id="clearCorrectedContract" class="btn btn-secondary" style="display: none;">
+              🗑️ Clear
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="correctedContractContent" class="corrected-contract-content" style="display: none;">
+            <!-- Corrected contract will be displayed here -->
+          </div>
+          <div id="noCorrectedContract" class="empty-state">
+            <div class="empty-icon">📄</div>
+            <h3>No Corrected Contract Generated</h3>
+            <p>Click "Generate Secure Contract" to create a security-hardened version that fixes all detected
+              vulnerabilities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agent Status Section -->
+    <section class="agents-section">
+      <div class="card">
+        <div class="card-header">
+          <h3>🤖 Agent Status</h3>
+          <div class="agent-controls">
+            <button id="refreshAgents" class="btn btn-secondary">🔄 Refresh</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="agentGrid" class="agent-grid">
+            <!-- Dynamic agent status will be inserted here -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 Smart Contract Security Agent System |
+        <span id="lastUpdate">Last updated: --</span> |
+        <a href="#" id="aboutLink">About</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Analyzing contract security...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Vulnerability Detail Modal -->
+  <div id="vulnerabilityModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Vulnerability Details</h3>
+        <button id="closeModal" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Dynamic content will be inserted here -->
+      </div>
+      <div class="modal-footer">
+        <button id="resolveVuln" class="btn btn-danger">✅ Mark as Resolved</button>
+        <button id="closeModalBtn" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sample Contract Templates -->
+  <div id="sampleContracts" style="display: none;">
+    <div class="sample-safe">
+      pragma solidity ^0.8.0;
+
+      import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+      import "@openzeppelin/contracts/access/Ownable.sol";
+      import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+
+      contract SafeToken is ERC20, Ownable, ReentrancyGuard {
+      constructor() ERC20("SafeToken", "SAFE") {
+      _mint(msg.sender, 1000000 * 10**decimals());
+      }
+
+      function mint(address to, uint256 amount) public onlyOwner {
+      _mint(to, amount);
+      }
+      }
+    </div>
+    <div class="sample-vulnerable">
+      pragma solidity ^0.8.0;
+
+      contract VulnerableContract {
+      mapping(address => uint) public balances;
+
+      function deposit() public payable {
+      balances[msg.sender] += msg.value;
+      }
+
+      function withdraw(uint amount) public {
+      require(balances[msg.sender] >= amount);
+
+      // Vulnerable to reentrancy attack
+      (bool success,) = msg.sender.call{value: amount}("");
+      require(success);
+
+      balances[msg.sender] -= amount; // State change after external call
+      }
+
+      function getBalance() public view returns(uint) {
+      return balances[msg.sender];
+      }
+      }
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
